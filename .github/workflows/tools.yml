@@ -38,13 +38,13 @@ jobs:
     env:
       TRACELUME_REGISTRY: ghcr.io/0xs3j4d
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Build ${{ matrix.service }}
         run: docker compose --profile tools build ${{ matrix.service }}
       - name: Test fixtures
         if: matrix.test != ''
         run: sudo apt-get update -q && sudo apt-get install -y -q dosfstools mtools
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
         if: matrix.test != ''
       - name: Run ${{ matrix.service }} on sample evidence
         if: matrix.test != ''
